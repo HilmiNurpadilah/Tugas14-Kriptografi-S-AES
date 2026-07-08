@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi S-AES (Simplified Advanced Encryption Standard)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-icon">🔐</div>
+            <h1>Simulasi S-AES</h1>
+            <p class="subtitle">Simplified Advanced Encryption Standard (Edward Schaefer Standard)</p>
+        </header>
+
+        <main class="app-content">
+            <!-- INPUT PANEL -->
+            <section class="card input-section">
+                <h2>Configuration & Input</h2>
+                <form id="saes-form" novalidate>
+                    <!-- Input Plaintext / Ciphertext -->
+                    <div class="input-group">
+                        <label for="input-data" id="label-input-data">Plaintext (16-bit biner)</label>
+                        <input type="text" id="input-data" placeholder="Contoh: 0110111101101011" maxlength="19" required>
+                        <div class="input-helper">Masukkan 16 bit biner (0 atau 1)</div>
+                        <div class="error-message" id="input-data-error"></div>
+                    </div>
+
+                    <!-- Input Key -->
+                    <div class="input-group">
+                        <label for="input-key">Cipher Key (16-bit biner)</label>
+                        <input type="text" id="input-key" placeholder="Contoh: 1010011100111011" maxlength="19" required>
+                        <div class="input-helper">Masukkan 16 bit biner (0 atau 1)</div>
+                        <div class="error-message" id="input-key-error"></div>
+                    </div>
+
+                    <!-- Mode Selector (Radio) -->
+                    <div class="mode-selector">
+                        <label class="radio-container">
+                            <input type="radio" name="operation-mode" value="encrypt" checked>
+                            <span class="radio-button"></span>
+                            <span class="radio-label">Enkripsi</span>
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="operation-mode" value="decrypt">
+                            <span class="radio-button"></span>
+                            <span class="radio-label">Dekripsi</span>
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button type="submit" id="btn-submit" class="btn btn-primary">
+                            <span>Execute</span>
+                            <span class="btn-icon">⚡</span>
+                        </button>
+                        <button type="button" id="btn-reset" class="btn btn-secondary">
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RESULT PANEL -->
+            <section class="card result-section hidden" id="result-card">
+                <h2>Output Result</h2>
+                <div class="result-grid">
+                    <!-- Binary Output -->
+                    <div class="result-box">
+                        <span class="result-label">Output (Biner)</span>
+                        <div class="result-value binary-font" id="output-binary">0000 0000 0000 0000</div>
+                    </div>
+                    <!-- Hex Output -->
+                    <div class="result-box">
+                        <span class="result-label">Output (Hex)</span>
+                        <div class="result-value hex-font" id="output-hex">0000</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP-BY-STEP SIMULATION -->
+            <section class="card steps-section hidden" id="steps-card">
+                <h2>Simulation Walkthrough</h2>
+                
+                <div class="accordion">
+                    <!-- 1. Key Expansion -->
+                    <div class="accordion-item" id="acc-key-expansion">
+                        <button class="accordion-header">
+                            <span class="acc-num">01</span>
+                            <span class="acc-title">Key Expansion Schedule</span>
+                            <span class="acc-chevron">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="step-detail-container" id="detail-key-expansion">
+                                <!-- Dinamis via js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Round 0 (Initial AddRoundKey) -->
+                    <div class="accordion-item" id="acc-round-0">
+                        <button class="accordion-header">
+                            <span class="acc-num">02</span>
+                            <span class="acc-title">Round 0: Initial AddRoundKey</span>
+                            <span class="acc-chevron">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="step-detail-container" id="detail-round-0">
+                                <!-- Dinamis via js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Round 1 -->
+                    <div class="accordion-item" id="acc-round-1">
+                        <button class="accordion-header">
+                            <span class="acc-num">03</span>
+                            <span class="acc-title">Round 1 Transform</span>
+                            <span class="acc-chevron">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="step-detail-container" id="detail-round-1">
+                                <!-- Dinamis via js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Round 2 -->
+                    <div class="accordion-item" id="acc-round-2">
+                        <button class="accordion-header">
+                            <span class="acc-num">04</span>
+                            <span class="acc-title">Round 2 Transform (Final)</span>
+                            <span class="acc-chevron">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="step-detail-container" id="detail-round-2">
+                                <!-- Dinamis via js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REFERENCE TABLES PANEL -->
+            <section class="card reference-section">
+                <h2>S-AES Reference Tables</h2>
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="tab-sbox">S-Box</button>
+                        <button class="tab-btn" data-tab="tab-inv-sbox">Inv S-Box</button>
+                        <button class="tab-btn" data-tab="tab-mix">Mix Matrices</button>
+                    </div>
+                    <div class="tabs-content">
+                        <!-- S-Box Tab -->
+                        <div class="tab-pane active" id="tab-sbox">
+                            <h3>S-Box Substitution Table (Enkripsi)</h3>
+                            <p class="tab-desc">Substitusi non-linear 4-bit. Baris = 2 bit atas, Kolom = 2 bit bawah.</p>
+                            <div class="table-scroll">
+                                <table class="ref-table" id="table-sbox">
+                                    <!-- Rendered dynamically -->
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Inv S-Box Tab -->
+                        <div class="tab-pane" id="tab-inv-sbox">
+                            <h3>Inverse S-Box Substitution Table (Dekripsi)</h3>
+                            <p class="tab-desc">Kebalikan substitusi S-Box untuk mengembalikan nilai nibble asal.</p>
+                            <div class="table-scroll">
+                                <table class="ref-table" id="table-inv-sbox">
+                                    <!-- Rendered dynamically -->
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Mix Matrices Tab -->
+                        <div class="tab-pane" id="tab-mix">
+                            <h3>MixColumns & InvMixColumns Matrices</h3>
+                            <p class="tab-desc">Matriks perkalian GF(2⁴) yang digunakan pada tahap difusi kolom.</p>
+                            <div class="matrices-grid">
+                                <div class="matrix-box">
+                                    <h4>MixColumns Matrix (E)</h4>
+                                    <div class="matrix-viz">
+                                        <span>[ 1   4 ]</span>
+                                        <span>[ 4   1 ]</span>
+                                    </div>
+                                </div>
+                                <div class="matrix-box">
+                                    <h4>InvMixColumns Matrix (D)</h4>
+                                    <div class="matrix-viz">
+                                        <span>[ 9   2 ]</span>
+                                        <span>[ 2   9 ]</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Tugas Kriptografi &copy; 2026 - Web Simulasi S-AES Mandiri</p>
+        </footer>
+    </div>
+
+    <!-- Main ES6 Module Controller -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

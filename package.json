@@ -1,0 +1,9 @@
+{
+  "name": "s-aes-simulation",
+  "version": "1.0.0",
+  "description": "Simulasi Simplified Advanced Encryption Standard (S-AES) menggunakan JavaScript murni.",
+  "type": "module",
+  "scripts": {
+    "test": "node test.js"
+  }
+}
